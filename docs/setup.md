@@ -16,7 +16,7 @@ scripts/update-skills.sh  서드파티 스킬 최신화 (.agents/skills 갱신)
 scripts/link-skills.sh    .claude/skills 링크 재생성
 ```
 
-스킬 목록과 출처·라이선스는 `.agents/skills/THIRD_PARTY.md` 참고.
+아래 명령은 저장소 루트에서 실행합니다. 스킬 목록과 출처·라이선스는 [서드파티 스킬 목록](../.agents/skills/THIRD_PARTY.md)을 참고하세요.
 커스텀: `project-bootstrap`, `astro-seo`, `gsap-astro` / 서드파티: frontend-design, webapp-testing (Anthropic), web-design-guidelines (Vercel), astro, animate·animation-performance·review-animations (Emil Kowalski), web-perf (Cloudflare), seo-audit·schema (Corey Haines)
 
 ## 사용 순서
