@@ -39,7 +39,13 @@ npm run dev
 
 ## Git 작업 흐름
 
-`main`은 배포 기준 브랜치입니다. 이후에는 `feat/작업명` 또는 `fix/작업명`에서 작업하고 PR의 빌드 검사 통과 후 병합합니다. 커밋 메시지는 Conventional Commits 형식을 사용합니다.
+`main`은 배포 기준 브랜치이고 `dev`는 기능을 통합해 검증하는 브랜치입니다.
+
+1. 최신 `dev`에서 `작업유형/도메인/작업명` 형식으로 브랜치를 만듭니다. 예시는 `feat/home/hero-layout`, `feat/gearbox/product-detail`, `fix/support/inquiry-link`입니다.
+2. 작업 브랜치에서 `dev`로 PR을 열고 빌드 검사 통과 후 **Squash and merge**로 병합합니다.
+3. 배포할 변경이 준비되면 `dev`에서 `main`으로 PR을 열고 빌드 검사 통과 후 **Create a merge commit**으로 병합합니다.
+
+커밋 메시지는 Conventional Commits 형식을 사용합니다. 여러 작업을 동시에 진행할 때는 작업별 브랜치와 Git worktree를 사용합니다.
 
 ## 배포
 
