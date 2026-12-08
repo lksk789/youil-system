@@ -1,4 +1,5 @@
 ---
+import HomeHero from '../../components/HomeHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 <BaseLayout
@@ -11,9 +12,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }}
 >
   <main>
-    <h1>유일시스템</h1>
-    <p>회사 소개, 설비, 인증, 제품 자료.</p>
-    <p><a href="/" hreflang="en" lang="en">English</a></p>
+    <HomeHero lang="ko" />
     <section data-reveal>
       <h2>회사 소개</h2>
       <p>TODO(content): 회사 소개 문구.</p>

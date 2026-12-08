@@ -1,0 +1,280 @@
+---
+import { Image } from 'astro:assets';
+import poster from '../assets/kmg-490-poster.png';
+
+interface Props {
+  lang: 'en' | 'ko';
+}
+
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+---
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h1>{ko ? '유일시스템' : 'YOUIL SYSTEM'}</h1>
+      <p>{ko ? '선박용 유압 감속기' : 'Hydraulic marine gearboxes'}</p>
+      <a
+        href={ko ? '/' : '/ko'}
+        hreflang={ko ? 'en' : 'ko'}
+        lang={ko ? 'en' : 'ko'}
+      >
+        {ko ? 'English' : '한국어'}
+      </a>
+    </div>
+
+    <figure class="gearbox" data-gearbox-film>
+      <div class="gearbox-media">
+        <Image
+          src={poster}
+          alt={
+            ko
+              ? 'KMG 490 선박용 유압 감속기의 3D 렌더링'
+              : '3D rendering of the KMG 490 hydraulic marine gearbox'
+          }
+          widths={[480, 720, poster.width]}
+          sizes="(max-width: 48rem) 100vw, (max-width: 84rem) 60vw, 48rem"
+          loading="eager"
+          fetchpriority="high"
+          quality={88}
+        />
+        <video
+          aria-hidden="true"
+          data-src="/media/kmg-490.mp4"
+          width={poster.width}
+          height={poster.height}
+          preload="none"
+          muted
+          playsinline
+        ></video>
+      </div>
+      <figcaption>
+        <strong>KMG 490</strong>
+        <button type="button" class="film-control">
+          <span data-label="play">{ko ? '재생' : 'Play'}</span>
+          <span data-label="pause">{ko ? '일시정지' : 'Pause'}</span>
+          <span data-label="replay">{ko ? '다시 재생' : 'Replay'}</span>
+        </button>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<script>
+  const figure = document.querySelector<HTMLElement>('[data-gearbox-film]');
+  const video = figure?.querySelector('video');
+  const control = figure?.querySelector('button');
+  const source = video?.dataset.src;
+
+  if (figure && video && control && source) {
+    const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
+
+    const setPlayback = () => {
+      figure.dataset.playback = video.ended
+        ? 'replay'
+        : video.paused
+          ? 'play'
+          : 'pause';
+    };
+
+    const play = async () => {
+      if (motionOK.matches) await video.play().catch(setPlayback);
+    };
+
+    const applyMotionPreference = () => {
+      figure.toggleAttribute(
+        'data-motion-allowed',
+        motionOK.matches && !video.error,
+      );
+      if (motionOK.matches) {
+        if (!video.hasAttribute('src')) video.src = source;
+        void play();
+      } else {
+        video.pause();
+        figure.removeAttribute('data-frame');
+      }
+      setPlayback();
+    };
+
+    video.addEventListener('playing', () => {
+      if (motionOK.matches) figure.setAttribute('data-frame', '');
+      setPlayback();
+    });
+    video.addEventListener('pause', setPlayback);
+    video.addEventListener('ended', setPlayback);
+    video.addEventListener('error', () => {
+      figure.removeAttribute('data-frame');
+      figure.removeAttribute('data-motion-allowed');
+    });
+    control.addEventListener('click', () => {
+      if (video.paused || video.ended) void play();
+      else video.pause();
+    });
+    motionOK.addEventListener('change', applyMotionPreference);
+    applyMotionPreference();
+  }
+</script>
+
+<style>
+  .hero {
+    background: radial-gradient(
+      ellipse at 74% 60%,
+      var(--color-hero-glow),
+      var(--color-hero-bg) 72%
+    );
+    color: var(--color-bg);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    align-items: center;
+    gap: var(--space-4);
+    max-width: var(--hero-content-max);
+    margin-inline: auto;
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .hero-content {
+    padding-inline-start: var(--space-5);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--text-hero);
+    text-wrap: balance;
+  }
+
+  p {
+    margin-block: var(--space-3) var(--space-5);
+    font-size: var(--text-lg);
+    color: var(--color-hero-muted);
+  }
+
+  a,
+  button {
+    color: inherit;
+    font: inherit;
+  }
+
+  a {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-hero-rule);
+    text-underline-offset: var(--space-1);
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: var(--space-1);
+  }
+
+  .gearbox {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .gearbox-media {
+    position: relative;
+    isolation: isolate;
+    mask-image:
+      radial-gradient(ellipse 59% 61% at 50% 49%, black 58%, transparent 96%),
+      linear-gradient(to right, transparent, black 8%, black 92%, transparent),
+      linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+    mask-composite: intersect;
+  }
+
+  .gearbox-media img,
+  .gearbox-media video {
+    width: 100%;
+    height: auto;
+  }
+
+  .gearbox-media video {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .gearbox[data-frame] video {
+    opacity: 1;
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    margin-inline: var(--space-4);
+    padding-block-start: var(--space-2);
+    border-block-start: 1px solid var(--color-hero-rule);
+    color: var(--color-hero-muted);
+    font-size: var(--text-sm);
+  }
+
+  strong {
+    color: var(--color-bg);
+    font-size: var(--text-base);
+  }
+
+  .film-control {
+    display: grid;
+    place-items: center;
+    visibility: hidden;
+    border: 1px solid var(--color-hero-rule);
+    min-block-size: var(--hero-control-min);
+    padding-inline: var(--space-3);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .film-control span {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .gearbox[data-motion-allowed] .film-control,
+  .gearbox[data-motion-allowed][data-playback='play'] [data-label='play'],
+  .gearbox[data-motion-allowed][data-playback='pause'] [data-label='pause'],
+  .gearbox[data-motion-allowed][data-playback='replay'] [data-label='replay'] {
+    visibility: visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gearbox video,
+    .gearbox[data-motion-allowed] .film-control {
+      display: none;
+    }
+
+    figcaption {
+      min-block-size: calc(var(--hero-control-min) + var(--space-2) + 1px);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+      padding-block: var(--space-5);
+    }
+
+    .hero-content {
+      padding-inline-start: 0;
+    }
+
+    .gearbox-media {
+      aspect-ratio: 1;
+    }
+
+    .gearbox-media img,
+    .gearbox-media video {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    figcaption {
+      margin-inline: 0;
+    }
+  }
+</style>
