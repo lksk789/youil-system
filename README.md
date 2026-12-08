@@ -14,7 +14,7 @@ cp .env.example .env
 npm run dev
 ```
 
-개발 서버: `http://localhost:4321`. 검색엔진 인증값은 `.env.example`의 환경변수로 설정합니다.
+개발 서버는 `http://localhost:4321`에서 열립니다. 검색엔진 인증 환경변수는 [예제 설정](.env.example)을, Claude Code와 Codex 설정은 [설치 가이드](docs/setup.md)를 참고하세요.
 
 ## 명령어
 
@@ -28,12 +28,14 @@ npm run dev
 
 ## 구조
 
-- `src/`: 페이지, 컴포넌트, 레이아웃, 번역, 스타일, 스크립트
-- `public/`: 정적 파일
-- `scripts/`: 개발 보조 도구
-- `.agents/skills/`: 공유 스킬 및 원본 라이선스
-- `.github/workflows/ci.yml`: push·PR 빌드 검사
-- `AGENTS.md`: 공통 작업 규칙
+| 경로 | 역할 |
+| --- | --- |
+| [`src/`](src/) | Astro 페이지, 컴포넌트, 번역, 스타일, 이미지 |
+| [`public/`](public/) | 빌드 결과에 복사되는 영상과 파비콘 |
+| [`docs/`](docs/) | 개발 환경과 도구 설정 문서 |
+| [`scripts/`](scripts/) | 개발 보조 스크립트 |
+| [`.github/workflows/`](.github/workflows/) | GitHub Actions 빌드 검사 |
+| [`AGENTS.md`](AGENTS.md) | Claude Code와 Codex가 함께 읽는 프로젝트 규칙 |
 
 `node_modules/`, `dist/`, `.astro/`, 실제 `.env`와 개인 설정은 제외합니다. `package-lock.json`은 커밋합니다.
 
